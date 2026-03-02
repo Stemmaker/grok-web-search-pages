@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橙家养虾坊 | 穷鬼的 API 自由之城</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+        :root {
+            --bg-color: #f4f8ff;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --primary-orange: #ff6600;
+            --glow-orange: rgba(255, 102, 0, 0.5);
+            --text-main: #0f2138;
+            --text-muted: #4f6380;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Sans SC', sans-serif;
+            background-image: 
+                linear-gradient(135deg, #eef7ff 0%, #ffffff 38%, #fff5eb 100%),
+                radial-gradient(circle at 10% 20%, rgba(48, 163, 255, 0.18), transparent 35%),
+                radial-gradient(circle at 90% 15%, rgba(255, 153, 51, 0.2), transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .lobster-highlight {
+            display: inline-block;
+            padding: 0 6px;
+            border-radius: 6px;
+            background: rgba(255, 102, 0, 0.24);
+            color: #b74800;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* 英雄区域 (Hero Section) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 5%;
+            min-height: 60vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(45deg, #0f2138, var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--glow-orange);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--glow-orange);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--text-main);
+            border: 1px solid rgba(15, 33, 56, 0.12);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-orange);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(51, 102, 153, 0.22);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 核心特性区 / 社区生态 */
+        .features {
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            color: var(--primary-orange);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cards-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 1fr));
+            column-gap: 104px;
+            row-gap: 34px;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .cards-grid::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #6ab5ff 0%, #ff8f3f 100%);
+            opacity: 0.75;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(40, 100, 170, 0.16);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(40, 88, 146, 0.12);
+        }
+
+        .card:nth-child(odd) {
+            justify-self: end;
+        }
+
+        .card:nth-child(even) {
+            justify-self: start;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 28px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid var(--primary-orange);
+            box-shadow: 0 0 0 5px rgba(255, 102, 0, 0.18);
+        }
+
+        .card:nth-child(odd)::before {
+            right: -60px;
+        }
+
+        .card:nth-child(even)::before {
+            left: -60px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 18px 36px rgba(255, 102, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(40, 100, 170, 0.14);
+            background: #f8fbff;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .video-cover-link {
+            display: block;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .video-cover-link img {
+            margin-bottom: 0;
+            transition: transform 0.28s ease;
+        }
+
+        .video-cover-link:hover img {
+            transform: scale(1.02);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255, 102, 0, 0.12);
+            color: #ca4f00;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 960px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                row-gap: 24px;
+                column-gap: 0;
+            }
+
+            .cards-grid::before {
+                left: 16px;
+                transform: none;
+            }
+
+            .card {
+                width: calc(100% - 44px);
+                justify-self: end !important;
+            }
+
+            .card::before,
+            .card:nth-child(odd)::before,
+            .card:nth-child(even)::before {
+                left: -36px;
+                right: auto;
+            }
+        }
+
+        .community-section {
+            padding: 20px 5% 90px;
+            text-align: center;
+        }
+
+        .community-grid {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+        }
+
+        .community-grid .card {
+            width: 100%;
+            justify-self: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(244, 250, 255, 0.9));
+        }
+
+        .community-grid .card::before {
+            display: none;
+        }
+
+        .community-grid .card::after {
+            content: "";
+            position: absolute;
+            inset: -35% -20%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(95, 175, 255, 0.22), transparent 36%),
+                radial-gradient(circle at 82% 22%, rgba(255, 166, 64, 0.2), transparent 34%),
+                radial-gradient(circle at 50% 82%, rgba(58, 198, 163, 0.18), transparent 34%);
+            animation: communityGlow 16s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .community-grid .card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .community-grid .card > p {
+            max-width: 860px;
+            margin: 0 auto 12px;
+            text-align: center;
+        }
+
+        .qr-title {
+            margin: 34px 0 18px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(20, 75, 140, 0.14);
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .qr-items {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(240px, 1fr));
+            gap: 28px 32px;
+        }
+
+        .qr-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(20, 75, 140, 0.12);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .qr-item img {
+            width: 76%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 10px;
+            margin: 0 auto 16px;
+            display: block;
+            border: 1px solid rgba(20, 75, 140, 0.12);
+            border-radius: 10px;
+        }
+
+        .qr-item h3 {
+            margin: 0 0 8px;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        .qr-item p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        @media (max-width: 960px) {
+            .qr-items {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .qr-item img {
+                width: 70%;
+                max-width: 220px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .community-grid .card::after {
+                animation: none;
+            }
+        }
+
+        @keyframes communityGlow {
+            0% {
+                transform: translate3d(-2%, -2%, 0) scale(1);
+                opacity: 0.55;
+            }
+            100% {
+                transform: translate3d(2%, 2%, 0) scale(1.06);
+                opacity: 0.82;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>打破限制，实现<br>真正的 API 自由</h1>
+            <p>专为 OpenClaw 交流群打造的免费转发节点。无论你是小白还是极客，在这里，用最硬核的穷鬼养虾大法，把每一分钱都省在刀刃上，释放你的 AI 创造力。</p>
+            <div class="cta-buttons">
+                <a class="btn-primary" href="#qr-entry">获取专属 Token</a>
+                <a class="btn-secondary" href="https://claw.cjcook.site/pricing">查看模型列表</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-1.webp" alt="API Freedom">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">赋能你的龙虾🦐 <span><无限创作></span></h2>
+        <div class="cards-grid">
+            
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-2.webp" alt="多格分镜生成">
+                <h3>影视分镜与剧本生成</h3>
+                <p>无论你是想创作带有温情悬疑反转的短片，还是绘制精美的多格线稿分镜，强大的长文本大模型和绘画 API 为你的灵感全天候待命。</p>
+                <div class="tag">#多模态创作</div>
+                <div class="tag">#AI视频</div>
+            </div>
+
+            <div class="card">
+                <a class="video-cover-link" href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7606800175893452891&showTab=post" target="_blank" rel="noopener noreferrer">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-5.jpg" alt="视频封面">
+                </a>
+                <h3>示例视频 1</h3>
+                <p>剧本和分镜脚本由龙虾🦐指导创作，点击封面即可跳转查看抖音对应作品页面。</p>
+                <div class="tag">#openclaw春晚</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-3.webp" alt="AI虚拟角色互动">
+                <h3>AI 角色互动与短视频</h3>
+                <p>龙虾🦐快速生成脚本，配合高并发接口，轻松搞定“豆包”与“元宝”这样趣味十足的虚拟角色互动对口相声。剪映统一配音，API 负责灵魂，做自媒体从未如此高效。</p>
+                <div class="tag">#AI短剧</div>
+            </div>
+
+            <div class="card">
+                <a class="video-cover-link" href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7609350148943499634&showTab=post" target="_blank" rel="noopener noreferrer">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-6.jpg" alt="视频封面2">
+                </a>
+                <h3>示例视频 2</h3>
+                <p>分镜图片由龙虾🦐使用Nanobanana Pro生成，点击封面即可跳转查看该抖音作品页面。</p>
+                <div class="tag">#AI实话实说</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-creation-7.png" alt="PPT创作案例">
+                <h3>PPT 创作</h3>
+                <p>龙虾🦐基于案例素材快速生成演示文稿内容，从结构到视觉风格统一输出，适合课程讲解与方案汇报。</p>
+                <div class="tag">#PPT创作</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-dynamic-transition.gif" alt="PPT动态转场效果">
+                <h3>PPT 动态转场</h3>
+                <p>龙虾🦐生成展示演示文稿中的动态转场效果，增强内容节奏和视觉引导，让页面演示更有层次感。</p>
+                <div class="tag">#动态转场</div>
+            </div>
+
+            <div class="card">
+                <a class="video-cover-link" href="https://mp.weixin.qq.com/s/gJIhpeZpaC8-AcH4Q3fpzA" target="_blank" rel="noopener noreferrer">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-search-gem2.webp" alt="强大的Grok搜索模型">
+                </a>
+                <h3>强大的 Grok 搜索模型</h3>
+                <p>通过 Grok 实时搜索能力整合多源信息，打破传统API信息检索的局限，支持快速检索、事实核验与结构化总结输出。点击图片跳转微信公众号文章查看详细内容，一句话为你的龙虾🦐配置此技能。</p>
+                <div class="tag">#Grok搜索</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-text-8.png" alt="Grok文本生成">
+                <h3>Grok 搜索示例</h3>
+                <p>无需打开浏览器，输入公众号文章地址即可一键总结全文核心，从而让你的龙虾🦐在此基础上快速完成下游任务。</p>
+                <div class="tag">#文本生成</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-image-9.png" alt="Grok图像生成">
+                <h3>Grok 图像生成</h3>
+                <p>让你的龙虾🦐具备生图能力，输入创意描述即可输出图像方案，适用于封面图、配图和营销素材的快速生产。</p>
+                <div class="tag">#图像生成</div>
+            </div>
+
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-4.gif" alt="Grok视频生成">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-1.gif" alt="Grok视频生成补充示例">
+                <h3>Grok 视频生成</h3>
+                <p>让你的龙虾🦐具备视频生成能力，结合脚本和视觉素材进行视频生成演示，支持短视频创作中的镜头节奏与效果预览。</p>
+                <div class="tag">#视频生成</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="community-section">
+        <h2 class="section-title">养虾互助社区</h2>
+        <div class="community-grid">
+            <div class="card">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-4.jpg" alt="穷鬼养虾玩家基地">
+                <h3>解锁「穷鬼养虾（OpenClaw）」秘籍</h3>
+                <p>还在独自摸黑养龙虾🦐，算力烧钱、部署踩坑、技能不会装？</p>
+                <p>养虾之路，从此不孤单！</p>
+                <p>扫码关注微信公众号，一键加入专属养虾交流群✨</p>
+                <p>这里聚集全网爱虾、懂省的虾友，一起把 AI 龙虾🦐养得又稳又省！</p>
+                <p>群主不定期投喂省钱养虾秘籍：</p>
+                <p>✅ 零成本 / 低成本服务器白嫖方案，算力开销直降 90%</p>
+                <p>✅ Token 节流神技，告别 API 无故烧钱</p>
+                <p>✅ 小白也能懂的极简部署教程，少走 99% 弯路</p>
+                <p>✅ 热门养虾大法与高阶玩法，技能安装、多 Agent 协同全拿捏</p>
+                <p>✅ 实时避坑指南，踩过的坑都帮你提前躲开</p>
+                <p>更有社群专属福利不定时掉落：</p>
+                <p>部署工具包、配置模板、实用 Skill 合集、模型优惠渠道…</p>
+                <p>养虾路上抱团取暖，交流心得、共享技巧，一起把 OpenClaw 玩明白！</p>
+                <p>从此养虾不费脑、不费钱，轻省玩虾，格调拉满，快来加入我们～</p>
+                <div class="tag">#社区共建</div>
+                <h3 id="qr-entry" class="qr-title">二维码入口</h3>
+                <div class="qr-items">
+                    <div class="qr-item">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-public-account.png" alt="公众号二维码">
+                        <h3>公众号</h3>
+                        <p>扫码关注公众号，获取更新与实用教程。</p>
+                    </div>
+                    <div class="qr-item">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-video-channel.jpg" alt="视频号二维码">
+                        <h3>视频号</h3>
+                        <p>扫码进入视频号，查看最新短视频内容。</p>
+                    </div>
+                    <div class="qr-item">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-personal-wechat.jpg" alt="个人微信二维码">
+                        <h3>个人微信号</h3>
+                        <p>扫码添加个人微信，支持合作与交流。</p>
+                    </div>
+                    <div class="qr-item">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-group-chat.jpg" alt="交流群二维码">
+                        <h3>交流群</h3>
+                        <p>扫码加入交流群，第一时间获取社区动态。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function highlightLobsterText() {
+            const keyword = "龙虾";
+            const walker = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode(node) {
+                        const parent = node.parentElement;
+                        if (!parent) return NodeFilter.FILTER_REJECT;
+                        const tag = parent.tagName;
+                        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA") {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        if (parent.classList.contains("lobster-highlight")) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        if (!node.nodeValue || !node.nodeValue.includes(keyword)) {
+                            return NodeFilter.FILTER_SKIP;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                }
+            );
+
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            for (const node of textNodes) {
+                const parts = node.nodeValue.split(keyword);
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < parts.length; i++) {
+                    if (parts[i]) frag.appendChild(document.createTextNode(parts[i]));
+                    if (i < parts.length - 1) {
+                        const span = document.createElement("span");
+                        span.className = "lobster-highlight";
+                        span.textContent = keyword;
+                        frag.appendChild(span);
+                    }
+                }
+                node.parentNode.replaceChild(frag, node);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", highlightLobsterText);
+    </script>
+
+</body>
+</html>
