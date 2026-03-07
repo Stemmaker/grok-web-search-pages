@@ -123,7 +123,8 @@
             animation: float 6s ease-in-out infinite;
         }
 
-        .hero-image img {
+        .hero-image img,
+        .hero-image video {
             max-width: 100%;
             display: block;
             height: auto;
@@ -225,7 +226,8 @@
             box-shadow: 0 18px 36px rgba(255, 102, 0, 0.2);
         }
 
-        .card img {
+        .card img,
+        .card video {
             width: 100%;
             height: auto;
             object-fit: contain;
@@ -249,12 +251,14 @@
             text-decoration: none;
         }
 
-        .video-cover-link img {
+        .video-cover-link img,
+        .video-cover-link video {
             margin-bottom: 0;
             transition: transform 0.28s ease;
         }
 
-        .video-cover-link:hover img {
+        .video-cover-link:hover img,
+        .video-cover-link:hover video {
             transform: scale(1.02);
         }
 
@@ -297,7 +301,8 @@
                 width: 100%;
             }
 
-            .hero-image img {
+            .hero-image img,
+            .hero-image video {
                 width: min(100%, 640px);
                 margin: 0 auto;
             }
@@ -334,7 +339,8 @@
                 padding: 14px 18px;
             }
 
-            .hero-image img {
+            .hero-image img,
+            .hero-image video {
                 width: 100%;
                 border-radius: 16px;
             }
@@ -517,7 +523,9 @@
             </div>
         </div>
         <div class="hero-image">
-            <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/hero-image-1-compressed.gif" alt="API Freedom">
+            <video autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="API Freedom" poster="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-2.webp">
+                <source src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/hero-image-1.mp4" type="video/mp4">
+            </video>
         </div>
     </section>
 
@@ -526,7 +534,7 @@
         <div class="cards-grid">
             
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-2.webp" alt="多格分镜生成">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-2.webp" alt="多格分镜生成" loading="lazy" decoding="async">
                 <h3>影视分镜与剧本生成</h3>
                 <p>无论你是想创作带有温情悬疑反转的短片，还是绘制精美的多格线稿分镜，强大的长文本大模型和绘画 API 为你的灵感全天候待命。</p>
                 <div class="tag">#多模态创作</div>
@@ -535,7 +543,7 @@
 
             <div class="card">
                 <a class="video-cover-link" href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7606800175893452891&showTab=post" target="_blank" rel="noopener noreferrer">
-                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-5.jpg" alt="视频封面">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-5.jpg" alt="视频封面" loading="lazy" decoding="async">
                 </a>
                 <h3>示例视频 1</h3>
                 <p>剧本和分镜脚本由龙虾🦐指导创作，点击封面即可跳转查看抖音对应作品页面。</p>
@@ -543,7 +551,7 @@
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-3.webp" alt="AI虚拟角色互动">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-3.webp" alt="AI虚拟角色互动" loading="lazy" decoding="async">
                 <h3>AI 角色互动与短视频</h3>
                 <p>龙虾🦐快速生成脚本，配合高并发接口，轻松搞定“豆包”与“元宝”这样趣味十足的虚拟角色互动对口相声。剪映统一配音，API 负责灵魂，做自媒体从未如此高效。</p>
                 <div class="tag">#AI短剧</div>
@@ -551,7 +559,7 @@
 
             <div class="card">
                 <a class="video-cover-link" href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7609350148943499634&showTab=post" target="_blank" rel="noopener noreferrer">
-                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-6.jpg" alt="视频封面2">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-video-cover-6.jpg" alt="视频封面2" loading="lazy" decoding="async">
                 </a>
                 <h3>示例视频 2</h3>
                 <p>分镜图片由龙虾🦐使用Nanobanana Pro生成，点击封面即可跳转查看该抖音作品页面。</p>
@@ -559,14 +567,16 @@
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-creation-7.png" alt="PPT创作案例">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-creation-7.png" alt="PPT创作案例" loading="lazy" decoding="async">
                 <h3>PPT 创作</h3>
                 <p>龙虾🦐基于案例素材快速生成演示文稿内容，从结构到视觉风格统一输出，适合课程讲解与方案汇报。</p>
                 <div class="tag">#PPT创作</div>
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-dynamic-transition.gif" alt="PPT动态转场效果">
+                <video class="lazy-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-label="PPT动态转场效果" poster="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-creation-7.png">
+                    <source data-src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/ppt-dynamic-transition.mp4" type="video/mp4">
+                </video>
                 <h3>PPT 动态转场</h3>
                 <p>龙虾🦐生成展示演示文稿中的动态转场效果，增强内容节奏和视觉引导，让页面演示更有层次感。</p>
                 <div class="tag">#动态转场</div>
@@ -574,7 +584,7 @@
 
             <div class="card">
                 <a class="video-cover-link" href="https://mp.weixin.qq.com/s/gJIhpeZpaC8-AcH4Q3fpzA" target="_blank" rel="noopener noreferrer">
-                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-search-gem2.webp" alt="强大的Grok搜索模型">
+                    <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-search-gem2.webp" alt="强大的Grok搜索模型" loading="lazy" decoding="async">
                 </a>
                 <h3>强大的 Grok 搜索模型</h3>
                 <p>通过 Grok 实时搜索能力整合多源信息，打破传统API信息检索的局限，支持快速检索、事实核验与结构化总结输出。点击图片跳转微信公众号文章查看详细内容，一句话为你的龙虾🦐配置此技能。</p>
@@ -582,22 +592,26 @@
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-text-8.png" alt="Grok文本生成">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-text-8.png" alt="Grok文本生成" loading="lazy" decoding="async">
                 <h3>Grok 搜索示例</h3>
                 <p>无需打开浏览器，输入公众号文章地址即可一键总结全文核心，从而让你的龙虾🦐在此基础上快速完成下游任务。</p>
                 <div class="tag">#文本生成</div>
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-image-9.png" alt="Grok图像生成">
+                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-image-9.png" alt="Grok图像生成" loading="lazy" decoding="async">
                 <h3>Grok 图像生成</h3>
                 <p>让你的龙虾🦐具备生图能力，输入创意描述即可输出图像方案，适用于封面图、配图和营销素材的快速生产。</p>
                 <div class="tag">#图像生成</div>
             </div>
 
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-4.gif" alt="Grok视频生成">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-1.gif" alt="Grok视频生成补充示例">
+                <video class="lazy-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-label="Grok视频生成" poster="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-image-9.png">
+                    <source data-src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-4.mp4" type="video/mp4">
+                </video>
+                <video class="lazy-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-label="Grok视频生成补充示例" poster="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-image-9.png">
+                    <source data-src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-video-1.mp4" type="video/mp4">
+                </video>
                 <h3>Grok 视频生成</h3>
                 <p>让你的龙虾🦐具备视频生成能力，结合脚本和视觉素材进行视频生成演示，支持短视频创作中的镜头节奏与效果预览。</p>
                 <div class="tag">#视频生成</div>
@@ -610,7 +624,9 @@
         <h2 class="section-title">养虾互助社区</h2>
         <div class="community-grid">
             <div class="card">
-                <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-4.gif" alt="穷鬼养虾玩家基地">
+                <video class="lazy-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-label="穷鬼养虾玩家基地" poster="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/grok-search-gem2.webp">
+                    <source data-src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/home-card-4.mp4" type="video/mp4">
+                </video>
                 <h3>解锁「穷鬼养虾（OpenClaw）」秘籍</h3>
                 <p>还在独自摸黑养龙虾🦐，算力烧钱、部署踩坑、技能不会装？</p>
                 <p>养虾之路，从此不孤单！</p>
@@ -630,22 +646,22 @@
                 <h3 id="qr-entry" class="qr-title">二维码入口</h3>
                 <div class="qr-items">
                     <div class="qr-item">
-                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-public-account.png" alt="公众号二维码">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-public-account-optimized.png" alt="公众号二维码" loading="lazy" decoding="async">
                         <h3>公众号</h3>
                         <p>扫码关注公众号，获取更新与实用教程。</p>
                     </div>
                     <div class="qr-item">
-                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-video-channel.jpg" alt="视频号二维码">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-video-channel.jpg" alt="视频号二维码" loading="lazy" decoding="async">
                         <h3>视频号</h3>
                         <p>扫码进入视频号，查看最新短视频内容。</p>
                     </div>
                     <div class="qr-item">
-                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-personal-wechat.jpg" alt="个人微信二维码">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-personal-wechat.jpg" alt="个人微信二维码" loading="lazy" decoding="async">
                         <h3>个人微信号</h3>
                         <p>扫码添加个人微信，支持合作与交流。</p>
                     </div>
                     <div class="qr-item">
-                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-group-chat.jpg" alt="交流群二维码">
+                        <img src="https://raw.githubusercontent.com/Stemmaker/Web_images/main/images/qr-group-chat.jpg" alt="交流群二维码" loading="lazy" decoding="async">
                         <h3>交流群</h3>
                         <p>扫码加入交流群，第一时间获取社区动态。</p>
                     </div>
@@ -698,7 +714,55 @@
             }
         }
 
-        document.addEventListener("DOMContentLoaded", highlightLobsterText);
+        function hydrateVideo(video) {
+            const source = video.querySelector("source[data-src]");
+            if (!source || source.dataset.loaded === "true") return;
+            source.src = source.dataset.src;
+            source.dataset.loaded = "true";
+            video.load();
+        }
+
+        function playVideo(video) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => {});
+            }
+        }
+
+        function initLazyVideos() {
+            const videos = document.querySelectorAll("video.lazy-video");
+            if (!videos.length) return;
+
+            if (!("IntersectionObserver" in window)) {
+                videos.forEach((video) => {
+                    hydrateVideo(video);
+                    playVideo(video);
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    const video = entry.target;
+                    if (entry.isIntersecting) {
+                        hydrateVideo(video);
+                        playVideo(video);
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, {
+                rootMargin: "240px 0px",
+                threshold: 0.12
+            });
+
+            videos.forEach((video) => observer.observe(video));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            highlightLobsterText();
+            initLazyVideos();
+        });
     </script>
 
 </body>
